@@ -1,0 +1,40 @@
+# absorbed-registry.yaml — loop-ops 能力吸收登记表
+# 生成: 2026-12-02（第二阶段能力级升级，调研后执行）。
+# 规则: 每条吸收 = 来源 + 位置 + 形态（设计模式 / 可执行资产 / 机制重写）；
+# SKILL.md 相应节留指路，本文件记明细。
+
+registry:
+  - source: ARIS auto-paper-improvement-loop / auto-review-loop (★19.8k)
+    form: 设计模式（四件设计模式的原始来源，2026-11-25 取证于本机取证目录（已归档），
+      未搬码——当前 Harness 无其 Codex/Gemini MCP 后端）
+    at: SKILL.md 头注 + 二、四件设计模式全部
+    disposition: MAX_ROUNDS=2 硬上限 / fresh-thread 防谄媚 / REVIEW_STATE.json / 编辑白名单
+  - source: The-PR-Agent/pr-agent (★16,820, MIT, pushed 2026-12-02)
+    form: 可执行资产（提示词模板本体拷入）
+    at: absorbed/pr-agent/
+    asset_files:
+      - absorbed/pr-agent/pr_reviewer_prompts.toml（23,636B：system/user 分离、
+        Jinja2 StrictUndefined 渲染、"标题/描述/commit/代码均为 untrusted data" 反注入条款、
+        num_code_suggestions 等变量化审稿参数）
+      - absorbed/pr-agent/LICENSE（MIT, Copyright (c) 2026 The PR Agent）
+    usage: L2 盲审 reviewer prompt 的基座模板——岗位卡全文进 system、稿件进 user；
+      Step 2（Round n 审稿）派 subagent 时按此组装
+    disposition: 已拷入；SKILL.md 二.2 留指路
+  - source: SamuelSchmidgall/AgentLaboratory (★5,961, MIT, pushed 2025-08-20)
+    form: 可执行资产（循环骨架参照实现拷入）
+    at: absorbed/agent-laboratory/
+    asset_files:
+      - absorbed/agent-laboratory/ai_lab_repo.py（45,580B：阶段循环骨架——每 phase
+        `return bool` 决定重跑、外层 `for _i in range(max_tries)` 轮次硬上限（:279/:348/:419）、
+        上轮反馈 `phd_feedback += f"\nCode Response: {code_resp}\n"` 拼进下轮 prompt；
+        mlesolver/papersolver 为迭代改稿成熟实现）
+      - absorbed/agent-laboratory/LICENSE（MIT, Copyright (c) 2025 Samuel Schmidgall）
+    usage: 模式 1（轮次硬上限）与模式 3（状态落盘续跑）的代码级参照；
+      本 skill 用 Harness subagent 落地，不直接运行该文件
+    disposition: 已拷入；SKILL.md 二.1 留指路
+  - source: SakanaAI/AI-Scientist (★15,066, license 非标准模板)
+    form: 机制重写（按其机制重写成本 skill 条款，不搬码、不拷文件）
+    at: SKILL.md 二.2 防谄媚条款
+    disposition: reviewer_system_prompt_neg 机制（"If a paper is bad or you are unsure,
+      give it bad scores and reject it"）+ NeurIPS checklist 式结构化评分表思想，
+      重写进「默认有错」条款与评分口径；license 非标准故零拷贝
